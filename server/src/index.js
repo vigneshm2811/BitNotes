@@ -1,18 +1,11 @@
-import dotenv from "dotenv"
-import { app } from "./app.js";
-import connectDB from "./db/index.js";
+import dotenv from "dotenv";
+dotenv.config();
 
-dotenv.config({
-    path: "./.env"
-})
-const PORT = process.env.PORT || 5001
+import "./config/prisma.js"; // 👈 add this line
+import {app} from "./app.js";
 
-connectDB()
-    .then(() => {
-        app.listen(PORT, () => {
-            console.log(`serever is running on port ${PORT}`)
-        })
-    })
-    .catch((err) => {
-        console.log("MongoDB connection Error", err)
-    })
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
